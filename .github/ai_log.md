@@ -19,3 +19,17 @@
 - **Tool:** GitHub Copilot (VS Code Agent Mode)
 - **Prompt:** "Update `src/main.c` and `Makefile` to load `data/words_100k.txt` and `data/queries_1000.txt`, measure `LinearDict` build time and peak heap bytes via `mem_track`, benchmark all 1,000 queries 10 times each using `clock_gettime`, export results to `results/linear_queries.csv`, and verify zero memory leaks."
 - **What I got back / Outcome:** Copilot updated `main.c` to run the full 100,000-word Linear Scan benchmark, exported `results/linear_queries.csv`, and verified zero memory leaks after `linear_free()`.
+## 5. Sorted Array & Trie Implementation (GitHub Copilot)
+- **Tool:** GitHub Copilot (VS Code Agent Mode)
+- **Prompt:** "Implement Approach 2 (Sorted Array + Binary Search) and Approach 3 (Trie) in C, following `.github/copilot-instructions.md`: `src/sorted_array.h/.c` using `qsort` and `lower_bound` binary search with `track_malloc`/`track_strdup`, `src/trie.h/.c` using 26-pointer nodes (`track_calloc`) with preorder DFS traversal, and update `Makefile` to compile with zero warnings."
+- **What I got back / Outcome:** Copilot generated `sorted_array.h/.c` and `trie.h/.c` and updated the `Makefile`, compiling cleanly under `-O2 -Wall -Wextra` with zero warnings.
+
+## 6. Unified Fairness Check & Scaling Benchmarks (GitHub Copilot)
+- **Tool:** GitHub Copilot (VS Code Agent Mode)
+- **Prompt:** "Update `src/main.c` and `Makefile` to benchmark Linear Scan, Sorted Array, and Trie under identical conditions with `--limit N` (`10000`, `25000`, `50000`, `100000`), verify that all 1,000 queries return identical match counts and sorted word lists across all three structures, assert zero memory leaks (`current_bytes == 0`), and output `results/benchmark_raw.csv` and `results/scaling_summary.csv` via `make bench`."
+- **What I got back / Outcome:** Copilot updated `main.c` and `Makefile` and ran `make bench`, passing `FAIRNESS CHECK: PASS (1000/1000 queries matched)` across all four dictionary sizes with zero memory leaks and generating both CSV files.
+
+## 7. Benchmark Visualization Plots (GitHub Copilot)
+- **Tool:** GitHub Copilot (VS Code Agent Mode)
+- **Prompt:** "Write and run `scripts/plot_results.py` using `pandas` and `matplotlib` to read `results/scaling_summary.csv` and `results/benchmark_raw.csv` and save three 300-DPI PNG charts inside `results/plots/`: `fig1_latency_by_category.png` (log-scale grouped bar chart at N=100,000), `fig2_scaling_trends.png` (Memory MB and Build Time ms across N=10k–100k), and `fig3_tradeoff_pareto.png` (Memory vs. MEDIUM latency scatter plot)."
+- **What I got back / Outcome:** Copilot created and executed `scripts/plot_results.py`, generating all three 300-DPI PNG charts in `results/plots/` for inclusion in the final report.
